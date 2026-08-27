@@ -1,0 +1,39 @@
+[package]
+name = "kokoro-tts-rs"
+version = "0.1.0"
+edition = "2024"
+description = "Kokoro text to speech in Rust through ONNX Runtime"
+license = "Apache-2.0"
+repository = "https://github.com/Servus-Altissimi/kokoro-tts-rs"
+keywords = ["kokoro", "tts", "speech", "onnx", "phonemes"]
+categories = ["multimedia::audio"]
+
+[lib]
+name = "kokoro"
+
+[features]
+default = ["engine"]
+engine = ["dep:ort"]
+cuda = ["engine", "ort/cuda"]
+directml = ["engine", "ort/directml"]
+coreml = ["engine", "ort/coreml"]
+nnapi = ["engine", "ort/nnapi"]
+xnnpack = ["engine", "ort/xnnpack"]
+
+[dependencies]
+thiserror = "2.0"
+ort = { version = "=2.0.0-rc.13", optional = true, default-features = false, features = ["std", "ndarray", "tracing", "download-binaries", "tls-rustls", "copy-dylibs", "api-27"] }
+
+[dev-dependencies]
+hound = "3.5"
+
+[[example]]
+name = "speak"
+required-features = ["engine"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[package.metadata.docs.rs]
+features = ["engine"]
