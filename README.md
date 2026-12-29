@@ -6,9 +6,8 @@ It takes the phonemes that [misaki](https://github.com/hexgrad/misaki) makes and
 
 ## Install
 
-```toml
-[dependencies]
-kokoro-tts-rs = { git = "https://github.com/Servus-Altissimi/kokoro-tts-rs" }
+```sh
+cargo add kokoro-tts-rs
 ```
 
 The library is called `kokoro`.
